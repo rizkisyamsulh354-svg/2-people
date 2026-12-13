@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Syifa — Kisah Cinta Kita</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#080608',
+                        charcoal: '#120d12',
+                        velvet: '#1c131b',
+                        blush: '#ff7eb3',
+                        rosegold: '#f4a2b8',
+                        crimsonpink: '#e11d74',
+                        champagne: '#fde8ef',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #080608;
+            color: #fde8ef;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080608;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #e11d74, #ff7eb3);
+            border-radius: 10px;
+        }
+
+        .glass-card {
+            background: rgba(24, 15, 22, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 126, 179, 0.18);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 192, 217, 0.1);
+        }
+
+        .glass-card-hover {
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .glass-card-hover:hover {
+            border-color: rgba(255, 126, 179, 0.48);
+            transform: translateY(-4px);
+            box-shadow: 0 25px 60px rgba(225, 29, 116, 0.2), inset 0 1px 0 rgba(255, 192, 217, 0.2);
+        }
+
+        .pink-gradient-text {
+            background: linear-gradient(135deg, #fff0f5 0%, #ff85b3 45%, #e11d74 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-pink-border {
+            position: relative;
+        }
+        .gold-pink-border::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(255, 126, 179, 0.55), rgba(255, 255, 255, 0.05), rgba(225, 29, 116, 0.45));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) scale(0.6) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.75;
+            }
+            85% {
+                opacity: 0.55;
+            }
+            100% {
+                transform: translateY(-15vh) scale(1.15) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        .floating-heart {
+            position: fixed;
+            bottom: -50px;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp linear forwards;
+        }
+
+        @keyframes floatPhotoHeart {
+            0% {
+                transform: translateY(110vh) translateX(0px) rotate(-6deg) scale(0.88);
+                opacity: 0;
+            }
+            12% {
+                opacity: 0.85;
+            }
+            50% {
+                transform: translateY(45vh) translateX(22px) rotate(5deg) scale(1);
+                opacity: 0.85;
+            }
+            88% {
+                opacity: 0.78;
+            }
+            100% {
+                transform: translateY(-28vh) translateX(-16px) rotate(-4deg) scale(0.95);
+                opacity: 0;
+            }
+        }
+
+        .floating-love-photo {
+            position: fixed;
+            bottom: -240px;
+            pointer-events: none;
+            z-index: 2;
+            animation: floatPhotoHeart linear infinite;
+            filter: drop-shadow(0 12px 26px rgba(225, 29, 116, 0.38));
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 25px rgba(225, 29, 116, 0.35); }
+            50% { box-shadow: 0 0 45px rgba(255, 126, 179, 0.65); }
+        }
+        .pulse-pink {
+            animation: pulseGlow 3s infinite ease-in-out;
+        }
+
+        @keyframes eqBar {
+            0%, 100% { height: 4px; }
+            50% { height: 16px; }
+        }
+        .eq-playing span:nth-child(1) { animation: eqBar 0.6s infinite ease-in-out; }
+        .eq-playing span:nth-child(2) { animation: eqBar 0.4s infinite ease-in-out 0.1s; }
+        .eq-playing span:nth-child(3) { animation: eqBar 0.7s infinite ease-in-out 0.2s; }
+        .eq-playing span:nth-child(4) { animation: eqBar 0.5s infinite ease-in-out 0.15s; }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-crimsonpink selection:text-white">
+
+    <!-- Shared SVG ClipPath for Heart Frame -->
+    <svg width="0" height="0" class="absolute pointer-events-none">
+        <defs>
+            <clipPath id="heartClipPath" clipPathUnits="objectBoundingBox">
+                <path d="M 0.5,0.92 C 0.5,0.92 0.04,0.63 0.04,0.32 C 0.04,0.14 0.18,0.04 0.33,0.04 C 0.42,0.04 0.48,0.09 0.5,0.16 C 0.52,0.09 0.58,0.04 0.67,0.04 C 0.82,0.04 0.96,0.14 0.96,0.32 C 0.96,0.63 0.5,0.92 0.5,0.92 Z" />
+            </clipPath>
+        </defs>
+    </svg>
+
+    <!-- Ambient Background Gradients -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-crimsonpink/15 blur-[130px]"></div>
+        <div class="absolute top-1/3 -right-32 w-[460px] h-[460px] rounded-full bg-blush/10 blur-[120px]"></div>
+        <div class="absolute -bottom-40 left-1/4 w-[560px] h-[560px] rounded-full bg-crimsonpink/15 blur-[140px]"></div>
+    </div>
+
+    <!-- Floating Hearts Container -->
+    <div id="hearts-container" class="fixed inset-0 pointer-events-none z-10 overflow-hidden"></div>
+
+    <!-- Floating Love-Framed Photos Container (Background) -->
+    <div id="floating-photos-container" class="fixed inset-0 pointer-events-none z-[2] overflow-hidden hidden"></div>
+
+    <!-- ==================== SPLASH / ENTRANCE OVERLAY ==================== -->
+    <div id="entrance-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-[#070507] transition-opacity duration-1000 px-6">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(225,29,116,0.18)_0%,rgba(7,5,7,0.95)_75%)]"></div>
+        
+        <div class="relative z-10 max-w-lg w-full text-center glass-card gold-pink-border rounded-3xl p-8 md:p-12">
+            <div class="w-16 h-16 mx-auto mb-6 rounded-full bg-gradient-to-tr from-crimsonpink to-blush flex items-center justify-center pulse-pink">
+                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+
+            <p class="uppercase tracking-[0.3em] text-xs text-rosegold/80 mb-3 font-medium">Sebuah Ruang Kecil Untuk Kita</p>
+            <h1 class="font-serif text-4xl md:text-5xl font-semibold text-white mb-4 leading-tight">
+                Hai, <span id="splash-nickname" class="pink-gradient-text italic">Syifa</span>
+            </h1>
+            <p class="text-champagne/75 text-sm md:text-base leading-relaxed mb-7 font-light">
+                Ada pesan, kenangan, dan melodi yang khusus dirangkai untukmu sejak malam indah 7 April 2026. Nyalakan suaramu dan masuklah ke dunia kecil kita.
+            </p>
+
+            <div class="mb-7 bg-black/40 border border-blush/20 rounded-2xl p-3.5 text-left">
+                <label for="quick-nickname-input" class="block text-[11px] uppercase tracking-widest text-rosegold/70 mb-1.5">
+                    Panggilan Kesayangan (Bisa diubah jika perlu)
+                </label>
+                <div class="flex gap-2">
+                    <input id="quick-nickname-input" type="text" value="Syifa" placeholder="Ketik panggilan sayang..." 
+                        class="w-full bg-velvet/80 border border-blush/25 rounded-xl px-3.5 py-2 text-sm text-white placeholder-champagne/30 focus:outline-none focus:border-blush">
+                </div>
+            </div>
+
+            <button onclick="enterExperience()" class="w-full py-4 px-8 rounded-full bg-gradient-to-r from-crimsonpink via-pink-500 to-blush text-white font-medium tracking-wider text-sm uppercase shadow-lg shadow-crimsonpink/30 hover:shadow-crimsonpink/50 hover:scale-[1.02] active:scale-[0.99] transition-all duration-300 flex items-center justify-center gap-3">
+                <span>Buka Kejutan Untuk <span id="btn-nickname-preview">Syifa</span></span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== FLOATING TOP NAVBAR & CUSTOMIZER TRIGGER ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 px-4 md:px-8 py-4">
+        <div class="max-w-6xl mx-auto glass-card rounded-full px-5 py-2.5 flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-blush animate-ping"></span>
+                <span class="font-serif text-xl font-semibold tracking-wide text-white">
+                    Untuk <span class="nickname-display text-blush italic">Syifa</span>
+                </span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-xs uppercase tracking-widest text-champagne/75">
+                <a href="#counter" class="hover:text-blush transition-colors">Waktu Kita</a>
+                <a href="#floating-love-studio" class="hover:text-blush transition-colors">Foto Love</a>
+                <a href="#gallery" class="hover:text-blush transition-colors">Galeri</a>
+                <a href="#letter" class="hover:text-blush transition-colors">Surat Cinta</a>
+                <a href="#reasons" class="hover:text-blush transition-colors">Alasan</a>
+                <a href="#coupons" class="hover:text-blush transition-colors">Kupon</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <button onclick="toggleFloatingPhotosVisibility()" id="toggle-bg-photos-btn" title="Sembunyikan/Tampilkan Foto Love Melayang" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-crimsonpink/20 hover:bg-crimsonpink/35 border border-blush/30 text-xs text-champagne transition-all">
+                    <svg class="w-3.5 h-3.5 text-blush" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="hidden sm:inline" id="bg-photos-status-text">Foto Love: ON</span>
+                </button>
+                <button onclick="openCustomizeModal()" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blush/15 hover:bg-blush/25 border border-blush/30 text-xs text-blush transition-all">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                    </svg>
+                    <span>Atur & Edit</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== FLOATING MUSIC PLAYER WIDGET ==================== -->
+    <div class="fixed bottom-5 right-5 z-40">
+        <div class="glass-card gold-pink-border rounded-2xl p-3 flex items-center gap-3 shadow-2xl max-w-[305px]">
+            <button id="music-toggle-btn" onclick="toggleMusic()" class="w-11 h-11 rounded-xl bg-gradient-to-br from-crimsonpink to-blush flex items-center justify-center text-white shrink-0 hover:scale-105 transition-transform shadow-md shadow-crimsonpink/40">
+                <svg id="icon-play" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+                <svg id="icon-pause" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                </svg>
+            </button>
+            
+            <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                    <div id="eq-bars" class="flex items-end gap-[2px] h-3">
+                        <span class="w-[2px] h-1 bg-blush rounded-full"></span>
+                        <span class="w-[2px] h-2 bg-blush rounded-full"></span>
+                        <span class="w-[2px] h-1.5 bg-blush rounded-full"></span>
+                        <span class="w-[2px] h-1 bg-blush rounded-full"></span>
+                    </div>
+                    <p id="music-title" class="text-xs font-medium text-white truncate">Nocturne Untuk Syifa</p>
+                </div>
+                <p id="music-subtitle" class="text-[10px] text-rosegold/75 truncate">Melodi Romantis • Klik Play</p>
+            </div>
+
+            <label title="Unggah Lagu MP3 Favorit Kalian" class="cursor-pointer p-2 rounded-lg hover:bg-white/10 text-rosegold hover:text-white transition-colors shrink-0">
+                <input type="file" id="audio-upload" accept="audio/*" class="hidden" onchange="handleAudioUpload(event)">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+                </svg>
+            </label>
+        </div>
+        <audio id="custom-audio-player" loop></audio>
+    </div>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="relative z-20">
+
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="min-h-screen flex items-center justify-center px-6 pt-28 pb-20">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs tracking-[0.25em] uppercase text-rosegold mb-8">
+                    <span>♥</span>
+                    <span>Sejak 7 April 2026 • 21:00 WIB</span>
+                    <span>♥</span>
+                </div>
+
+                <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold leading-[1.08] tracking-tight text-white mb-6">
+                    Untukmu, <br>
+                    <span class="nickname-display pink-gradient-text italic font-normal">Syifa</span>
+                </h1>
+
+                <p id="hero-quote" class="max-w-2xl mx-auto text-base md:text-lg text-champagne/80 font-light leading-relaxed mb-10">
+                    “Di antara jutaan kebetulan di dunia ini, bertemu dan memilikimu sejak malam 7 April 2026 adalah takdir paling indah yang pernah kutemukan.”
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <a href="#letter" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-crimsonpink to-blush text-white text-sm font-medium tracking-wide shadow-lg shadow-crimsonpink/30 hover:shadow-crimsonpink/50 hover:-translate-y-0.5 transition-all">
+                        Baca Surat Cinta
+                    </a>
+                    <a href="#floating-love-studio" class="px-8 py-3.5 rounded-full glass-card hover:border-blush/50 text-champagne text-sm font-medium tracking-wide transition-all flex items-center gap-2">
+                        <span class="text-blush">♥</span>
+                        <span>Tambah Foto Love</span>
+                    </a>
+                </div>
+
+                <div class="mt-16 flex flex-col items-center gap-2 opacity-60">
+                    <span class="text-[10px] uppercase tracking-[0.3em] text-rosegold">Scroll Perlahan</span>
+                    <div class="w-px h-10 bg-gradient-to-b from-blush to-transparent"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. LOVE COUNTER / RELATIONSHIP TIMER -->
+        <section id="counter" class="py-20 px-6 reveal">
+            <div class="max-w-4xl mx-auto glass-card gold-pink-border rounded-3xl p-8 md:p-12 text-center">
+                <p class="uppercase tracking-[0.28em] text-xs text-blush mb-2">Setiap Detik Bersamamu</p>
+                <h2 class="font-serif text-3xl md:text-4xl text-white mb-2">Waktu Yang Telah Kita Jalani</h2>
+                <p id="anniversary-display-text" class="text-xs text-rosegold/70 mb-8">Dimulai sejak 7 April 2026 pukul 21:00 WIB</p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 md:gap-6">
+                    <div class="bg-black/45 border border-blush/15 rounded-2xl p-5">
+                        <div id="days" class="font-serif text-4xl md:text-5xl font-bold pink-gradient-text">0</div>
+                        <div class="text-xs uppercase tracking-widest text-champagne/60 mt-2">Hari</div>
+                    </div>
+                    <div class="bg-black/45 border border-blush/15 rounded-2xl p-5">
+                        <div id="hours" class="font-serif text-4xl md:text-5xl font-bold pink-gradient-text">0</div>
+                        <div class="text-xs uppercase tracking-widest text-champagne/60 mt-2">Jam</div>
+                    </div>
+                    <div class="bg-black/45 border border-blush/15 rounded-2xl p-5">
+                        <div id="minutes" class="font-serif text-4xl md:text-5xl font-bold pink-gradient-text">0</div>
+                        <div class="text-xs uppercase tracking-widest text-champagne/60 mt-2">Menit</div>
+                    </div>
+                    <div class="bg-black/45 border border-blush/15 rounded-2xl p-5">
+                        <div id="seconds" class="font-serif text-4xl md:text-5xl font-bold pink-gradient-text">0</div>
+                        <div class="text-xs uppercase tracking-widest text-champagne/60 mt-2">Detik</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. FLOATING LOVE FRAMES STUDIO -->
+        <section id="floating-love-studio" class="py-20 px-6 reveal">
+            <div class="max-w-5xl mx-auto glass-card gold-pink-border rounded-3xl p-8 md:p-10">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+                    <div>
+                        <p class="uppercase tracking-[0.28em] text-xs text-blush mb-2">Latar Belakang Romantis</p>
+                        <h2 class="font-serif text-3xl md:text-4xl text-white">Foto-Foto Kita di Langit Latar Belakang</h2>
+                        <p class="text-sm text-champagne/75 mt-2 max-w-2xl leading-relaxed">
+                            Tambahkan foto-foto terbaikmu dan <span class="nickname-display text-blush font-medium">Syifa</span> di sini. Setiap foto akan otomatis terbingkai bentuk <strong class="text-rosegold">Love</strong> dan melayang lembut di latar belakang halaman!
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 shrink-0">
+                        <label class="cursor-pointer inline-flex items-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-crimsonpink to-blush text-white text-xs uppercase tracking-wider font-medium shadow-lg shadow-crimsonpink/30 hover:scale-[1.03] transition-transform">
+                            <input type="file" accept="image/*" multiple class="hidden" onchange="handleFloatingPhotosUpload(event)">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                            </svg>
+                            <span>Tambah Foto Love (Bisa Banyak)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bg-black/40 border border-blush/15 rounded-2xl p-5">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs uppercase tracking-widest text-rosegold/80">
+                            Foto Aktif Melayang (<span id="floating-count">4</span> Foto)
+                        </span>
+                        <button onclick="spawnBurstOfLovePhotos()" class="text-xs text-blush hover:underline">
+                            ✨ Munculkan Gelombang Foto Sekarang
+                        </button>
+                    </div>
+                    
+                    <div id="floating-thumbs-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PHOTO GALLERY & MEMORY TIMELINE -->
+        <section id="gallery" class="py-20 px-6 reveal">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                    <div>
+                        <p class="uppercase tracking-[0.28em] text-xs text-blush mb-2">Bingkai Kenangan</p>
+                        <h2 class="font-serif text-4xl md:text-5xl text-white">Galeri Momen Indah</h2>
+                    </div>
+
+                    <label class="cursor-pointer inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-card hover:border-blush/50 text-xs uppercase tracking-wider text-blush transition-all self-start md:self-auto">
+                        <input type="file" id="photo-upload-input" accept="image/*" multiple class="hidden" onchange="handlePhotoUpload(event)">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        <span>+ Tambah Foto Galeri</span>
+                    </label>
+                </div>
+
+                <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Gallery Cards injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. INTERACTIVE LOVE LETTER ENVELOPE -->
+        <section id="letter" class="py-24 px-6 reveal">
+            <div class="max-w-3xl mx-auto text-center">
+                <p class="uppercase tracking-[0.28em] text-xs text-blush mb-2">Dari Lubuk Hati Terdalam</p>
+                <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">Sepucuk Surat Untuk <span class="nickname-display italic text-blush">Syifa</span></h2>
+                <p class="text-sm text-champagne/65 mb-12">Klik segel hati di bawah untuk membuka dan membaca isinya.</p>
+
+                <div id="envelope-box" class="envelope-wrapper relative max-w-2xl mx-auto">
+                    
+                    <div id="envelope-closed" onclick="openLetter()" class="cursor-pointer group relative h-72 sm:h-80 rounded-3xl glass-card gold-pink-border overflow-hidden flex flex-col items-center justify-center p-8 transition-all duration-500 hover:shadow-[0_0_50px_rgba(225,29,116,0.3)]">
+                        <div class="absolute inset-0 opacity-25 pointer-events-none">
+                            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                <path d="M0,0 L50,55 L100,0" fill="none" stroke="#ff7eb3" stroke-width="0.6"/>
+                                <path d="M0,100 L38,48 M100,100 L62,48" fill="none" stroke="#ff7eb3" stroke-width="0.4"/>
+                            </svg>
+                        </div>
+
+                        <div class="relative z-10 w-20 h-20 rounded-full bg-gradient-to-br from-crimsonpink via-pink-600 to-rose-900 flex items-center justify-center shadow-xl shadow-crimsonpink/50 group-hover:scale-110 transition-transform duration-300 border-2 border-blush/50">
+                            <svg class="w-9 h-9 text-white drop-shadow" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                        <p class="relative z-10 mt-5 font-serif italic text-xl text-champagne group-hover:text-blush transition-colors">
+                            Ketuk untuk membuka surat...
+                        </p>
+                        <span class="relative z-10 text-[11px] uppercase tracking-[0.25em] text-rosegold/60 mt-1">Pribadi & Rahasia</span>
+                    </div>
+
+                    <div id="envelope-opened" class="hidden text-left rounded-3xl bg-gradient-to-b from-[#1a1118] to-[#110b10] border border-blush/35 p-8 sm:p-12 shadow-[0_25px_80px_rgba(225,29,116,0.22)]">
+                        <div class="flex items-center justify-between border-b border-blush/15 pb-5 mb-7">
+                            <div>
+                                <span class="text-[11px] uppercase tracking-[0.25em] text-rosegold/70">Catatan Hati</span>
+                                <h3 class="font-serif text-2xl sm:text-3xl text-white mt-0.5">Untuk <span class="nickname-display text-blush italic">Syifa</span> Tersayang</h3>
+                            </div>
+                            <button onclick="closeLetter()" class="text-xs text-rosegold/70 hover:text-white px-3 py-1.5 rounded-full border border-blush/20 hover:border-blush/50 transition-all">
+                                Tutup Surat
+                            </button>
+                        </div>
+
+                        <div id="typewriter-letter" class="font-serif text-lg sm:text-xl leading-relaxed text-champagne/90 space-y-5 min-h-[220px]"></div>
+
+                        <div class="mt-10 pt-6 border-t border-blush/15 flex items-end justify-between">
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-rosegold/60">Selamanya milikmu,</p>
+                                <p id="sender-signature" class="font-script text-3xl sm:text-4xl text-blush mt-1">Yang Selalu Menyayangimu</p>
+                            </div>
+                            <span class="text-2xl text-blush">♥</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. REASONS WHY I LOVE YOU -->
+        <section id="reasons" class="py-20 px-6 reveal">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-12">
+                    <p class="uppercase tracking-[0.28em] text-xs text-blush mb-2">Hal-Hal Kecil Yang Besar Artinya</p>
+                    <h2 class="font-serif text-4xl md:text-5xl text-white">Mengapa Aku Jatuh Cinta Pada <span class="nickname-display italic text-blush">Syifa</span></h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="glass-card glass-card-hover rounded-2xl p-6">
+                        <span class="font-serif italic text-3xl text-blush/80">01</span>
+                        <h3 class="font-serif text-2xl text-white mt-2 mb-2">Senyummu Yang Menenangkan</h3>
+                        <p class="text-sm text-champagne/70 leading-relaxed">Satu senyummu saja mampu meluruhkan lelah paling berat setelah seharian beraktivitas.</p>
+                    </div>
+                    <div class="glass-card glass-card-hover rounded-2xl p-6">
+                        <span class="font-serif italic text-3xl text-blush/80">02</span>
+                        <h3 class="font-serif text-2xl text-white mt-2 mb-2">Cara Kamu Mendengarkan</h3>
+                        <p class="text-sm text-champagne/70 leading-relaxed">Bersamamu aku merasa didengar, dipahami, dan diterima apa adanya tanpa perlu berpura-pura.</p>
+                    </div>
+                    <div class="glass-card glass-card-hover rounded-2xl p-6">
+                        <span class="font-serif italic text-3xl text-blush/80">03</span>
+                        <h3 class="font-serif text-2xl text-white mt-2 mb-2">Dunia Terasa Lebih Hangat</h3>
+                        <p class="text-sm text-champagne/70 leading-relaxed">Hal-hal sederhana pun terasa istimewa selama dijalani berdampingan denganmu sejak 7 April 2026.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card gold-pink-border rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="text-center sm:text-left">
+                        <span class="text-[11px] uppercase tracking-[0.25em] text-rosegold/70">Alasan Acak Untukmu</span>
+                        <p id="random-reason-text" class="font-serif italic text-xl sm:text-2xl text-white mt-1">
+                            “Karena bersamamu, masa depan terasa seperti tempat yang paling ingin kukunjungi.”
+                        </p>
+                    </div>
+                    <button onclick="generateRandomReason()" class="shrink-0 px-6 py-3 rounded-full bg-blush/20 hover:bg-blush/30 border border-blush/40 text-xs uppercase tracking-wider text-blush font-medium transition-all">
+                        ✨ Alasan Lainnya
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. ROMANTIC COUPONS -->
+        <section id="coupons" class="py-20 px-6 pb-32 reveal">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-12">
+                    <p class="uppercase tracking-[0.28em] text-xs text-blush mb-2">Hadiah Spesial</p>
+                    <h2 class="font-serif text-4xl md:text-5xl text-white">Kupon Cinta Untuk <span class="nickname-display italic text-blush">Syifa</span></h2>
+                    <p class="text-sm text-champagne/65 mt-2">Klik “Klaim Kupon” kapan saja kamu ingin menukarkannya.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between border-dashed border-blush/30">
+                        <div>
+                            <div class="flex items-center justify-between text-xs text-rosegold/70 uppercase tracking-widest mb-3">
+                                <span>Voucher #01</span>
+                                <span>Tanpa Batas Waktu</span>
+                            </div>
+                            <h3 class="font-serif text-2xl text-white mb-2">Dinner & Dessert Favorit</h3>
+                            <p class="text-sm text-champagne/70 mb-6">Bebas pilih tempat makan malam dan camilan manis kesukaanmu—aku yang traktir!</p>
+                        </div>
+                        <button onclick="claimCoupon(this, 'Dinner & Dessert Favorit')" class="coupon-btn w-full py-2.5 rounded-xl bg-gradient-to-r from-crimsonpink/80 to-blush/80 hover:from-crimsonpink hover:to-blush text-white text-xs uppercase tracking-wider font-medium transition-all">
+                            Klaim Kupon
+                        </button>
+                    </div>
+
+                    <div class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between border-dashed border-blush/30">
+                        <div>
+                            <div class="flex items-center justify-between text-xs text-rosegold/70 uppercase tracking-widest mb-3">
+                                <span>Voucher #02</span>
+                                <span>Berlaku Selamanya</span>
+                            </div>
+                            <h3 class="font-serif text-2xl text-white mb-2">Pelukan & Waktu Penuh</h3>
+                            <p class="text-sm text-champagne/70 mb-6">Hak penuh atas perhatian ekstra, cerita panjang tanpa buru-buru, dan pelukan hangat.</p>
+                        </div>
+                        <button onclick="claimCoupon(this, 'Pelukan & Waktu Penuh')" class="coupon-btn w-full py-2.5 rounded-xl bg-gradient-to-r from-crimsonpink/80 to-blush/80 hover:from-crimsonpink hover:to-blush text-white text-xs uppercase tracking-wider font-medium transition-all">
+                            Klaim Kupon
+                        </button>
+                    </div>
+
+                    <div class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between border-dashed border-blush/30">
+                        <div>
+                            <div class="flex items-center justify-between text-xs text-rosegold/70 uppercase tracking-widest mb-3">
+                                <span>Voucher #03</span>
+                                <span>Spesial Syifa</span>
+                            </div>
+                            <h3 class="font-serif text-2xl text-white mb-2">Bebas Pilih Film / Jalan Sore</h3>
+                            <p class="text-sm text-champagne/70 mb-6">Kamu yang tentukan judul film malam ini atau rute jalan sore santai berdua.</p>
+                        </div>
+                        <button onclick="claimCoupon(this, 'Bebas Pilih Film / Jalan Sore')" class="coupon-btn w-full py-2.5 rounded-xl bg-gradient-to-r from-crimsonpink/80 to-blush/80 hover:from-crimsonpink hover:to-blush text-white text-xs uppercase tracking-wider font-medium transition-all">
+                            Klaim Kupon
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="relative z-20 border-t border-blush/15 py-10 px-6 text-center bg-black/50">
+        <p class="font-script text-3xl text-blush mb-2">Forever & Always, <span class="nickname-display">Syifa</span></p>
+        <p class="text-xs text-champagne/50 tracking-widest uppercase">Dibuat dengan penuh cinta • Sejak 7 April 2026 (21:00 WIB)</p>
+    </footer>
+
+    <!-- ==================== PHOTO LIGHTBOX MODAL ==================== -->
+    <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="max-w-3xl w-full glass-card gold-pink-border rounded-3xl overflow-hidden p-4 sm:p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h4 id="lightbox-title" class="font-serif text-2xl text-white">Judul Kenangan</h4>
+                <button onclick="closeLightbox()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">✕</button>
+            </div>
+            <div class="rounded-2xl overflow-hidden max-h-[65vh] flex items-center justify-center bg-black/60">
+                <img id="lightbox-img" src="" alt="Kenangan" class="max-h-[65vh] w-auto object-contain">
+            </div>
+            <p id="lightbox-caption" class="text-sm text-champagne/80 mt-4 text-center italic"></p>
+        </div>
+    </div>
+
+    <!-- ==================== CUSTOMIZE / EDIT MODAL ==================== -->
+    <div id="customize-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div onclick="event.stopPropagation()" class="max-w-xl w-full glass-card gold-pink-border rounded-3xl p-6 sm:p-8 my-8">
+            <div class="flex items-center justify-between border-b border-blush/15 pb-4 mb-6">
+                <div>
+                    <span class="text-[10px] uppercase tracking-[0.25em] text-blush">Personalisasi</span>
+                    <h3 class="font-serif text-2xl sm:text-3xl text-white">Atur Detail Website</h3>
+                </div>
+                <button onclick="closeCustomizeModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">✕</button>
+            </div>
+
+            <div class="space-y-4 text-sm">
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-rosegold/80 mb-1.5">Nama Panggilan Pacar</label>
+                    <input id="input-nickname" type="text" class="w-full bg-black/50 border border-blush/25 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blush">
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-rosegold/80 mb-1.5">Nama Kamu / Pengirim Surat</label>
+                    <input id="input-sender" type="text" class="w-full bg-black/50 border border-blush/25 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blush">
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-rosegold/80 mb-1.5">Tanggal & Jam Jadian</label>
+                    <input id="input-date" type="datetime-local" class="w-full bg-black/50 border border-blush/25 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blush">
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-rosegold/80 mb-1.5">Kutipan Utama</label>
+                    <textarea id="input-quote" rows="2" class="w-full bg-black/50 border border-blush/25 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blush"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-rosegold/80 mb-1.5">Isi Surat Cinta (Pisahkan paragraf dengan baris kosong)</label>
+                    <textarea id="input-letter" rows="5" class="w-full bg-black/50 border border-blush/25 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blush"></textarea>
+                </div>
+            </div>
+
+            <div class="mt-7 flex items-center justify-end gap-3">
+                <button onclick="closeCustomizeModal()" class="px-5 py-2.5 rounded-xl border border-white/15 text-xs uppercase tracking-wider text-champagne/70 hover:text-white">
+                    Batal
+                </button>
+                <button onclick="saveCustomization()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-crimsonpink to-blush text-white text-xs uppercase tracking-wider font-medium shadow-lg shadow-crimsonpink/30">
+                    Simpan Perubahan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full glass-card border-blush/50 text-xs sm:text-sm text-white shadow-2xl">
+        <span id="toast-message"></span>
+    </div>
+
+    <script>
+        function createPlaceholderPhoto(label, sublabel, color1, color2) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+                <defs>
+                    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="${color1}"/>
+                        <stop offset="100%" stop-color="${color2}"/>
+                    </linearGradient>
+                </defs>
+                <rect width="600" height="600" fill="url(#g)"/>
+                <circle cx="300" cy="250" r="130" fill="rgba(255,126,179,0.14)"/>
+                <path d="M300 375 C300 375 185 302 185 222 C185 177 221 148 260 148 C283 148 295 160 300 175 C305 160 317 148 340 148 C379 148 415 177 415 222 C415 302 300 375 300 375 Z" fill="rgba(255,126,179,0.28)" stroke="rgba(255,192,217,0.55)" stroke-width="3"/>
+                <text x="300" y="445" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="28" font-style="italic">${label}</text>
+                <text x="300" y="482" text-anchor="middle" fill="#f4a2b8" font-family="sans-serif" font-size="15" letter-spacing="2">${sublabel}</text>
+            </svg>`;
+            return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        }
+
+        const state = {
+            nickname: "Syifa",
+            sender: "Yang Selalu Menyayangimu",
+            anniversaryDate: "2026-04-07T21:00",
+            quote: "“Di antara jutaan kebetulan di dunia ini, bertemu dan memilikimu sejak malam 7 April 2026 adalah takdir paling indah yang pernah kutemukan.”",
+            letterParagraphs: [
+                "Untuk Syifa, seseorang yang membuat hari-hariku terasa jauh lebih hangat dan bermakna sejak malam 7 April 2026 pukul 21:00.",
+                "Terkadang aku masih suka tersenyum sendiri saat mengingat bagaimana cerita kita bermula. Hal-hal sederhana yang dulu terasa biasa saja, kini selalu punya warna tersendiri karena ada kamu di dalamnya.",
+                "Terima kasih sudah hadir dengan segala cerita, tawa, dan caramu menjadi rumah untuk pulang. Aku tidak berjanji hari-hari kita akan selalu tanpa hujan, tapi aku berjanji akan selalu menggenggam tanganmu di setiap musimnya."
+            ],
+            floatingLovePhotos: [
+                {
+                    id: "fl-1",
+                    title: "Malam 7 April 2026",
+                    src: createPlaceholderPhoto("Syifa & Kita", "07 APRIL 2026 • 21:00", "#240b19", "#5c1138")
+                },
+                {
+                    id: "fl-2",
+                    title: "Senyum Favoritku",
+                    src: createPlaceholderPhoto("Senyum Syifa", "SELALU BIKIN TENANG", "#1a0914", "#731445")
+                },
+                {
+                    id: "fl-3",
+                    title: "Momen Manis",
+                    src: createPlaceholderPhoto("Cerita Kita", "PENUH KENANGAN INDAH", "#290c1c", "#4a0e2e")
+                },
+                {
+                    id: "fl-4",
+                    title: "Selamanya Berdua",
+                    src: createPlaceholderPhoto("Untuk Syifa", "SEJAK MALAM ITU", "#1c0813", "#851850")
+                }
+            ],
+            showFloatingPhotosInBg: true,
+            memories: [
+                {
+                    title: "Malam Bermulanya Kisah Kita",
+                    date: "7 April 2026 • 21:00 WIB",
+                    caption: "Malam yang tidak akan pernah kulupakan—awal dari cerita indah kita berdua.",
+                    image: createPlaceholderPhoto("7 April 2026", "MALAM PERTAMA KITA", "#260b1a", "#69123f")
+                },
+                {
+                    title: "Tawa & Obrolan Panjang",
+                    date: "Momen Favorit",
+                    caption: "Dari topik paling receh sampai rencana masa depan, semuanya selalu seru kalau bersama Syifa.",
+                    image: createPlaceholderPhoto("Obrolan Kita", "TAWA & CERITA SERU", "#1e0916", "#540f33")
+                },
+                {
+                    title: "Langkah Ke Depan Bersama",
+                    date: "Selamanya",
+                    caption: "Masih banyak tempat, rasa, dan waktu indah yang ingin kujelajahi bersamamu.",
+                    image: createPlaceholderPhoto("Masa Depan", "MELANGKAH BERSAMA", "#2b0c1d", "#7a164a")
+                }
+            ]
+        };
+
+        let floatingSpawnTimer = null;
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-message").textContent = msg;
+            toast.classList.remove("hidden");
+            clearTimeout(window.toastTimeout);
+            window.toastTimeout = setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 3000);
+        }
+
+        function applyNicknameToDOM() {
+            const nick = state.nickname.trim() || "Syifa";
+            state.nickname = nick;
+
+            document.querySelectorAll(".nickname-display").forEach(el => {
+                el.textContent = nick;
+            });
+            document.getElementById("splash-nickname").textContent = nick;
+            document.getElementById("btn-nickname-preview").textContent = nick;
+            document.getElementById("quick-nickname-input").value = nick;
+            document.title = `Untuk ${nick} — Kisah Cinta Kita`;
+
+            if (!customAudioLoaded) {
+                document.getElementById("music-title").textContent = `Nocturne Untuk ${nick}`;
+            }
+        }
+
+        function enterExperience() {
+            const quickInput = document.getElementById("quick-nickname-input").value.trim();
+            if (quickInput) {
+                state.nickname = quickInput;
+                applyNicknameToDOM();
+            }
+
+            const splash = document.getElementById("entrance-screen");
+            splash.style.opacity = "0";
+            setTimeout(() => {
+                splash.classList.add("hidden");
+            }, 900);
+
+            activateFloatingLovePhotos();
+            if (!isPlaying) {
+                toggleMusic();
+            }
+            showToast(`Selamat datang, ${state.nickname} ♥`);
+        }
+
+        function createHeartFrameElement(photoObj, customSizePx = null) {
+            const size = customSizePx || (Math.floor(Math.random() * 44) + 108);
+            const wrapper = document.createElement("div");
+            wrapper.className = "floating-love-photo";
+
+            const leftPercent = Math.floor(Math.random() * 82) + 4;
+            const duration = Math.floor(Math.random() * 11) + 16;
+            const delay = -(Math.random() * duration);
+
+            wrapper.style.left = `${leftPercent}%`;
+            wrapper.style.width = `${size}px`;
+            wrapper.style.height = `${size}px`;
+            wrapper.style.animationDuration = `${duration}s`;
+            wrapper.style.animationDelay = `${delay}s`;
+
+            wrapper.innerHTML = `
+                <div class="relative w-full h-full">
+                    <svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full z-10 pointer-events-none">
+                        <defs>
+                            <linearGradient id="heartStrokeGrad-${photoObj.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ff85b3"/>
+                                <stop offset="50%" stop-color="#fde8ef"/>
+                                <stop offset="100%" stop-color="#e11d74"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M50,92 C50,92 4,63 4,32 C4,14 18,4 33,4 C42,4 48,9 50,16 C52,9 58,4 67,4 C82,4 96,14 96,32 C96,63 50,92 50,92 Z"
+                              fill="none" stroke="url(#heartStrokeGrad-${photoObj.id})" stroke-width="4.5"/>
+                    </svg>
+                    <div style="clip-path: url(#heartClipPath); -webkit-clip-path: url(#heartClipPath);" class="w-full h-full bg-velvet">
+                        <img src="${photoObj.src}" alt="${photoObj.title}" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            `;
+            return wrapper;
+        }
+
+        function renderFloatingLovePhotosInBackground() {
+            const container = document.getElementById("floating-photos-container");
+            container.innerHTML = "";
+
+            if (!state.showFloatingPhotosInBg || state.floatingLovePhotos.length === 0) {
+                container.classList.add("hidden");
+                return;
+            }
+
+            container.classList.remove("hidden");
+
+            const targetCount = Math.max(state.floatingLovePhotos.length * 2, 6);
+            for (let i = 0; i < targetCount; i++) {
+                const photo = state.floatingLovePhotos[i % state.floatingLovePhotos.length];
+                const el = createHeartFrameElement(photo);
+                container.appendChild(el);
+            }
+        }
+
+        function activateFloatingLovePhotos() {
+            state.showFloatingPhotosInBg = true;
+            updateFloatingToggleLabel();
+            renderFloatingLovePhotosInBackground();
+            renderFloatingThumbnails();
+        }
+
+        function toggleFloatingPhotosVisibility() {
+            state.showFloatingPhotosInBg = !state.showFloatingPhotosInBg;
+            updateFloatingToggleLabel();
+            renderFloatingLovePhotosInBackground();
+            showToast(state.showFloatingPhotosInBg ? "Foto Love melayang diaktifkan ♥" : "Foto Love melayang disembunyikan");
+        }
+
+        function updateFloatingToggleLabel() {
+            const label = document.getElementById("bg-photos-status-text");
+            if (label) {
+                label.textContent = state.showFloatingPhotosInBg ? "Foto Love: ON" : "Foto Love: OFF";
+            }
+        }
+
+        function spawnBurstOfLovePhotos() {
+            if (!state.showFloatingPhotosInBg) {
+                state.showFloatingPhotosInBg = true;
+                updateFloatingToggleLabel();
+            }
+            const container = document.getElementById("floating-photos-container");
+            container.classList.remove("hidden");
+
+            state.floatingLovePhotos.forEach((photo, idx) => {
+                setTimeout(() => {
+                    const el = createHeartFrameElement(photo, 132);
+                    el.style.animationDuration = "11s";
+                    el.style.animationDelay = "0s";
+                    el.style.left = `${12 + ((idx * 19) % 72)}%`;
+                    container.appendChild(el);
+                    setTimeout(() => el.remove(), 11500);
+                }, idx * 260);
+            });
+            showToast("Gelombang foto bentuk Love meluncur di latar belakang! ♥");
+        }
+
+        function renderFloatingThumbnails() {
+            const grid = document.getElementById("floating-thumbs-grid");
+            const countEl = document.getElementById("floating-count");
+            if (!grid || !countEl) return;
+
+            countEl.textContent = state.floatingLovePhotos.length;
+            grid.innerHTML = "";
+
+            state.floatingLovePhotos.forEach((item, index) => {
+                const card = document.createElement("div");
+                card.className = "relative group bg-velvet/70 border border-blush/20 rounded-2xl p-2.5 flex flex-col items-center text-center";
+                card.innerHTML = `
+                    <div class="w-20 h-20 relative flex items-center justify-center">
+                        <div style="clip-path: url(#heartClipPath); -webkit-clip-path: url(#heartClipPath);" class="w-full h-full bg-black/50">
+                            <img src="${item.src}" alt="${item.title}" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-champagne/85 truncate w-full mt-1.5">${item.title}</p>
+                    ${state.floatingLovePhotos.length > 1 ? `
+                        <button onclick="removeFloatingPhoto(${index})" title="Hapus foto ini" class="mt-1 text-[10px] text-rose-300/70 hover:text-rose-200">
+                            Hapus
+                        </button>
+                    ` : `<span class="mt-1 text-[10px] text-rosegold/50">Utama</span>`}
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function handleFloatingPhotosUpload(event) {
+            const files = Array.from(event.target.files || []);
+            if (!files.length) return;
+
+            let loaded = 0;
+            files.forEach((file, idx) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    state.floatingLovePhotos.push({
+                        id: "fl-" + Date.now() + "-" + idx,
+                        title: file.name.replace(/\.[^/.]+$/, ""),
+                        src: e.target.result
+                    });
+                    loaded++;
+                    if (loaded === files.length) {
+                        renderFloatingThumbnails();
+                        renderFloatingLovePhotosInBackground();
+                        spawnBurstOfLovePhotos();
+                        showToast(`${files.length} foto bentuk Love ditambahkan ke latar belakang! ♥`);
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+            event.target.value = "";
+        }
+
+        function removeFloatingPhoto(index) {
+            if (state.floatingLovePhotos.length <= 1) return;
+            state.floatingLovePhotos.splice(index, 1);
+            renderFloatingThumbnails();
+            renderFloatingLovePhotosInBackground();
+            showToast("Foto Love diperbarui");
+        }
+
+        function addMemoryToFloatingLove(memoryIndex) {
+            const mem = state.memories[memoryIndex];
+            if (!mem) return;
+            state.floatingLovePhotos.push({
+                id: "fl-mem-" + Date.now(),
+                title: mem.title,
+                src: mem.image
+            });
+            renderFloatingThumbnails();
+            renderFloatingLovePhotosInBackground();
+            spawnBurstOfLovePhotos();
+            showToast(`"${mem.title}" ikut melayang dalam bingkai Love! ♥`);
+        }
+
+        function updateCounter() {
+            const start = new Date(state.anniversaryDate).getTime();
+            const now = new Date().getTime();
+            let diff = Math.max(0, now - start);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            diff %= (1000 * 60 * 60 * 24);
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            diff %= (1000 * 60 * 60);
+            const minutes = Math.floor(diff / (1000 * 60));
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById("days").textContent = days;
+            document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+            document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+            document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById("gallery-grid");
+            grid.innerHTML = "";
+
+            state.memories.forEach((item, idx) => {
+                const card = document.createElement("div");
+                card.className = "glass-card glass-card-hover rounded-2xl overflow-hidden group flex flex-col";
+                card.innerHTML = `
+                    <div onclick="openLightbox(${idx})" class="cursor-pointer relative h-64 overflow-hidden bg-velvet">
+                        <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                        <span class="absolute bottom-3 left-4 text-[11px] uppercase tracking-widest text-blush">${item.date}</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <div onclick="openLightbox(${idx})" class="cursor-pointer">
+                            <h3 class="font-serif text-2xl text-white group-hover:text-blush transition-colors">${item.title}</h3>
+                            <p class="text-sm text-champagne/70 mt-1.5 line-clamp-2">${item.caption}</p>
+                        </div>
+                        <button onclick="addMemoryToFloatingLove(${idx})" class="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blush/15 hover:bg-blush/25 border border-blush/30 text-[11px] text-blush transition-all">
+                            <span>♥</span>
+                            <span>Jadikan Foto Love Melayang</span>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function handlePhotoUpload(event) {
+            const files = Array.from(event.target.files);
+            if (!files.length) return;
+
+            files.forEach((file) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const newMem = {
+                        title: file.name.replace(/\.[^/.]+$/, ""),
+                        date: "Kenangan Baru",
+                        caption: `Momen spesial bersama ${state.nickname}.`,
+                        image: e.target.result
+                    };
+                    state.memories.unshift(newMem);
+                    state.floatingLovePhotos.push({
+                        id: "fl-gal-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+                        title: newMem.title,
+                        src: newMem.image
+                    });
+                    renderGallery();
+                    renderFloatingThumbnails();
+                    renderFloatingLovePhotosInBackground();
+                    showToast("Foto ditambahkan ke galeri & bingkai Love melayang! ♥");
+                };
+                reader.readAsDataURL(file);
+            });
+            event.target.value = "";
+        }
+
+        function openLightbox(index) {
+            const item = state.memories[index];
+            document.getElementById("lightbox-title").textContent = item.title;
+            document.getElementById("lightbox-img").src = item.image;
+            document.getElementById("lightbox-caption").textContent = item.caption;
+            document.getElementById("lightbox-modal").classList.remove("hidden");
+        }
+
+        function closeLightbox() {
+            document.getElementById("lightbox-modal").classList.add("hidden");
+        }
+
+        let typewriterTimeout = null;
+        function openLetter() {
+            document.getElementById("envelope-closed").classList.add("hidden");
+            const opened = document.getElementById("envelope-opened");
+            opened.classList.remove("hidden");
+
+            const container = document.getElementById("typewriter-letter");
+            container.innerHTML = "";
+            clearTimeout(typewriterTimeout);
+
+            const fullText = state.letterParagraphs.join("
+
+");
+            let i = 0;
+
+            const pElements = state.letterParagraphs.map(() => {
+                const p = document.createElement("p");
+                container.appendChild(p);
+                return p;
+            });
+
+            let pIndex = 0;
+            let charIndex = 0;
+
+            function typeNextChar() {
+                if (pIndex >= state.letterParagraphs.length) return;
+                const currentPara = state.letterParagraphs[pIndex];
+                if (charIndex < currentPara.length) {
+                    pElements[pIndex].textContent += currentPara.charAt(charIndex);
+                    charIndex++;
+                    typewriterTimeout = setTimeout(typeNextChar, 22);
+                } else {
+                    pIndex++;
+                    charIndex = 0;
+                    typewriterTimeout = setTimeout(typeNextChar, 260);
+                }
+            }
+            typeNextChar();
+        }
+
+        function closeLetter() {
+            clearTimeout(typewriterTimeout);
+            document.getElementById("envelope-opened").classList.add("hidden");
+            document.getElementById("envelope-closed").classList.remove("hidden");
+        }
+
+        const extraReasons = [
+            "Karena bersamamu, masa depan terasa seperti tempat yang paling ingin kukunjungi.",
+            "Karena caramu perhatian pada hal-hal kecil selalu bikin hatiku hangat.",
+            "Karena setiap obrolan denganmu selalu punya cerita baru yang bikin kangen.",
+            "Karena kamu adalah alasan aku ingin menjadi versi terbaik dari diriku sendiri.",
+            "Karena sejak 7 April 2026, ada nama kamu di setiap doa dan harapanku."
+        ];
+        let reasonIdx = 0;
+        function generateRandomReason() {
+            reasonIdx = (reasonIdx + 1) % extraReasons.length;
+            const el = document.getElementById("random-reason-text");
+            el.style.opacity = "0";
+            setTimeout(() => {
+                el.textContent = `“${extraReasons[reasonIdx]}”`;
+                el.style.opacity = "1";
+            }, 200);
+        }
+
+        function claimCoupon(btn, title) {
+            btn.textContent = "✓ Sudah Diklaim";
+            btn.classList.remove("from-crimsonpink/80", "to-blush/80");
+            btn.classList.add("bg-emerald-600/80", "text-white");
+            showToast(`Kupon "${title}" berhasil diklaim untuk ${state.nickname}! ♥`);
+        }
+
+        function spawnFloatingHeart() {
+            const container = document.getElementById("hearts-container");
+            const heart = document.createElement("div");
+            heart.className = "floating-heart text-blush/50";
+            const size = Math.floor(Math.random() * 14) + 12;
+            const left = Math.random() * 100;
+            const duration = Math.random() * 6 + 7;
+
+            heart.style.left = `${left}%`;
+            heart.style.fontSize = `${size}px`;
+            heart.style.animationDuration = `${duration}s`;
+            heart.innerHTML = Math.random() > 0.4 ? "♥" : "♡";
+
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), duration * 1000);
+        }
+
+        let audioCtx = null;
+        let isPlaying = false;
+        let melodyInterval = null;
+        let customAudioLoaded = false;
+
+        const notes = [
+            { f: 261.63, d: 0.6 },
+            { f: 329.63, d: 0.6 },
+            { f: 392.00, d: 0.6 },
+            { f: 493.88, d: 0.9 },
+            { f: 440.00, d: 0.6 },
+            { f: 392.00, d: 0.6 },
+            { f: 329.63, d: 0.6 },
+            { f: 349.23, d: 0.9 },
+            { f: 293.66, d: 0.6 },
+            { f: 349.23, d: 0.6 },
+            { f: 440.00, d: 0.6 },
+            { f: 392.00, d: 1.0 }
+        ];
+        let noteStep = 0;
+
+        function playSoftTone(freq, duration) {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === "suspended") {
+                audioCtx.resume();
+            }
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        function toggleMusic() {
+            const customAudio = document.getElementById("custom-audio-player");
+            const playIcon = document.getElementById("icon-play");
+            const pauseIcon = document.getElementById("icon-pause");
+            const eq = document.getElementById("eq-bars");
+            const sub = document.getElementById("music-subtitle");
+
+            if (!isPlaying) {
+                isPlaying = true;
+                playIcon.classList.add("hidden");
+                pauseIcon.classList.remove("hidden");
+                eq.classList.add("eq-playing");
+
+                if (customAudioLoaded) {
+                    customAudio.play();
+                    sub.textContent = "Sedang diputar • Lagu Pilihan";
+                } else {
+                    sub.textContent = "Sedang diputar • Melodi Lembut";
+                    playSoftTone(notes[noteStep].f, notes[noteStep].d);
+                    noteStep = (noteStep + 1) % notes.length;
+                    melodyInterval = setInterval(() => {
+                        if (isPlaying && !customAudioLoaded) {
+                            playSoftTone(notes[noteStep].f, notes[noteStep].d);
+                            noteStep = (noteStep + 1) % notes.length;
+                        }
+                    }, 680);
+                }
+            } else {
+                isPlaying = false;
+                playIcon.classList.remove("hidden");
+                pauseIcon.classList.add("hidden");
+                eq.classList.remove("eq-playing");
+                sub.textContent = "Dijeda • Klik untuk memutar";
+                clearInterval(melodyInterval);
+                if (customAudioLoaded) {
+                    customAudio.pause();
+                }
+            }
+        }
+
+        function handleAudioUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            const customAudio = document.getElementById("custom-audio-player");
+            customAudio.src = url;
+            customAudioLoaded = true;
+
+            clearInterval(melodyInterval);
+            document.getElementById("music-title").textContent = file.name.replace(/\.[^/.]+$/, "");
+            document.getElementById("music-subtitle").textContent = "Lagu Pilihan Kalian";
+
+            isPlaying = false;
+            toggleMusic();
+            showToast(`Lagu "${file.name}" siap diputar!`);
+        }
+
+        function openCustomizeModal() {
+            document.getElementById("input-nickname").value = state.nickname;
+            document.getElementById("input-sender").value = state.sender;
+            document.getElementById("input-date").value = state.anniversaryDate;
+            document.getElementById("input-quote").value = state.quote.replace(/^“|”$/g, "");
+            document.getElementById("input-letter").value = state.letterParagraphs.join("
+
+");
+            document.getElementById("customize-modal").classList.remove("hidden");
+        }
+
+        function closeCustomizeModal() {
+            document.getElementById("customize-modal").classList.add("hidden");
+        }
+
+        function saveCustomization() {
+            state.nickname = document.getElementById("input-nickname").value.trim() || "Syifa";
+            state.sender = document.getElementById("input-sender").value.trim() || "Yang Selalu Menyayangimu";
+            state.anniversaryDate = document.getElementById("input-date").value || "2026-04-07T21:00";
+            const rawQuote = document.getElementById("input-quote").value.trim();
+            if (rawQuote) {
+                state.quote = `“${rawQuote.replace(/^“|”$/g, "")}”`;
+            }
+            const rawLetter = document.getElementById("input-letter").value.trim();
+            if (rawLetter) {
+                state.letterParagraphs = rawLetter.split(/
+\s*
+/).map(s => s.trim()).filter(Boolean);
+            }
+
+            applyNicknameToDOM();
+            document.getElementById("hero-quote").textContent = state.quote;
+            document.getElementById("sender-signature").textContent = state.sender;
+            updateCounter();
+            closeCustomizeModal();
+            showToast("Semua perubahan berhasil disimpan! ♥");
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("active");
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+        applyNicknameToDOM();
+        renderGallery();
+        renderFloatingThumbnails();
+        updateCounter();
+        setInterval(updateCounter, 1000);
+        setInterval(spawnFloatingHeart, 950);
+        for (let i = 0; i < 6; i++) setTimeout(spawnFloatingHeart, i * 250);
+    </script>
+</body>
+</html>
